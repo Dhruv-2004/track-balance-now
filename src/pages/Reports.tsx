@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useTransactions, Transaction } from "@/contexts/transaction-context";
 import { useAuth } from "@/contexts/auth-context";
@@ -27,6 +26,7 @@ const Reports = () => {
   const { transactions } = useTransactions();
   const { user } = useAuth();
   const [timeRange, setTimeRange] = useState<"month" | "year" | "all">("month");
+  const [chartType, setChartType] = useState<"line" | "bar">("line");
   
   // Format currency
   const formatCurrency = (amount: number) => {
@@ -227,30 +227,11 @@ const Reports = () => {
             </div>
             <div className="flex items-center mt-4 sm:mt-0">
               <CalendarIcon className="mr-2 h-4 w-4 text-muted-foreground" />
-              {/* Wrap the TabsList in a Tabs component with a default value */}
-              <Tabs defaultValue={timeRange}>
+              <Tabs defaultValue="month" value={timeRange} onValueChange={(value) => setTimeRange(value as "month" | "year" | "all")}>
                 <TabsList>
-                  <TabsTrigger 
-                    value="month" 
-                    onClick={() => setTimeRange("month")}
-                    className={timeRange === "month" ? "bg-primary text-primary-foreground" : ""}
-                  >
-                    Month
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="year" 
-                    onClick={() => setTimeRange("year")}
-                    className={timeRange === "year" ? "bg-primary text-primary-foreground" : ""}
-                  >
-                    Year
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="all" 
-                    onClick={() => setTimeRange("all")}
-                    className={timeRange === "all" ? "bg-primary text-primary-foreground" : ""}
-                  >
-                    All Time
-                  </TabsTrigger>
+                  <TabsTrigger value="month">Month</TabsTrigger>
+                  <TabsTrigger value="year">Year</TabsTrigger>
+                  <TabsTrigger value="all">All Time</TabsTrigger>
                 </TabsList>
               </Tabs>
             </div>
@@ -258,7 +239,7 @@ const Reports = () => {
         </CardHeader>
         <CardContent>
           <div className="h-80">
-            <Tabs defaultValue="line">
+            <Tabs defaultValue="line" value={chartType} onValueChange={(value) => setChartType(value as "line" | "bar")}>
               <TabsList className="mb-4">
                 <TabsTrigger value="line">Line Chart</TabsTrigger>
                 <TabsTrigger value="bar">Bar Chart</TabsTrigger>
