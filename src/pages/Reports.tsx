@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useTransactions, Transaction } from "@/contexts/transaction-context";
 import { useAuth } from "@/contexts/auth-context";
@@ -226,29 +227,32 @@ const Reports = () => {
             </div>
             <div className="flex items-center mt-4 sm:mt-0">
               <CalendarIcon className="mr-2 h-4 w-4 text-muted-foreground" />
-              <TabsList>
-                <TabsTrigger 
-                  value="month" 
-                  onClick={() => setTimeRange("month")}
-                  className={timeRange === "month" ? "bg-primary text-primary-foreground" : ""}
-                >
-                  Month
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="year" 
-                  onClick={() => setTimeRange("year")}
-                  className={timeRange === "year" ? "bg-primary text-primary-foreground" : ""}
-                >
-                  Year
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="all" 
-                  onClick={() => setTimeRange("all")}
-                  className={timeRange === "all" ? "bg-primary text-primary-foreground" : ""}
-                >
-                  All Time
-                </TabsTrigger>
-              </TabsList>
+              {/* Wrap the TabsList in a Tabs component with a default value */}
+              <Tabs defaultValue={timeRange}>
+                <TabsList>
+                  <TabsTrigger 
+                    value="month" 
+                    onClick={() => setTimeRange("month")}
+                    className={timeRange === "month" ? "bg-primary text-primary-foreground" : ""}
+                  >
+                    Month
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="year" 
+                    onClick={() => setTimeRange("year")}
+                    className={timeRange === "year" ? "bg-primary text-primary-foreground" : ""}
+                  >
+                    Year
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="all" 
+                    onClick={() => setTimeRange("all")}
+                    className={timeRange === "all" ? "bg-primary text-primary-foreground" : ""}
+                  >
+                    All Time
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
             </div>
           </div>
         </CardHeader>
