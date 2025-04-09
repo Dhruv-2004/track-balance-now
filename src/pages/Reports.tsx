@@ -28,7 +28,6 @@ const Reports = () => {
   const [timeRange, setTimeRange] = useState<"month" | "year" | "all">("month");
   const [chartType, setChartType] = useState<"line" | "bar">("line");
   
-  // Format currency
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -36,7 +35,6 @@ const Reports = () => {
     }).format(amount);
   };
   
-  // Filter transactions based on selected time range
   const filteredTransactions = (() => {
     const now = new Date();
     
@@ -55,7 +53,6 @@ const Reports = () => {
     return transactions;
   })();
   
-  // Calculate total income and expenses
   const totalIncome = filteredTransactions
     .filter((t) => t.type === "income")
     .reduce((sum, t) => sum + t.amount, 0);
@@ -64,24 +61,18 @@ const Reports = () => {
     .filter((t) => t.type === "expense")
     .reduce((sum, t) => sum + t.amount, 0);
   
-  // Prepare income vs expenses over time data
   const timeSeriesData = (() => {
     const data: Record<string, { income: number; expenses: number; date: string }> = {};
     
-    // Group by date
     filteredTransactions.forEach((t) => {
-      // Use different grouping based on time range
       let dateKey;
       
       if (timeRange === "month") {
-        // Daily for month view
         dateKey = t.date;
       } else if (timeRange === "year") {
-        // Monthly for year view
         const date = new Date(t.date);
         dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
       } else {
-        // Monthly for all time view
         const date = new Date(t.date);
         dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
       }
@@ -97,13 +88,11 @@ const Reports = () => {
       }
     });
     
-    // Convert to array and sort by date
     return Object.values(data).sort((a, b) => 
       new Date(a.date).getTime() - new Date(b.date).getTime()
     );
   })();
   
-  // Prepare data for expenses by category
   const expensesByCategory = filteredTransactions
     .filter((t) => t.type === "expense")
     .reduce((acc: Record<string, number>, t: Transaction) => {
@@ -118,13 +107,11 @@ const Reports = () => {
     }))
     .sort((a, b) => b.value - a.value);
   
-  // Colors for categories
   const COLORS = [
     "#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884D8", 
     "#82CA9D", "#A4DE6C", "#D0ED57", "#FFC658"
   ];
   
-  // Prepare data for the category breakdown table
   const categoryBreakdown = Object.entries(expensesByCategory)
     .map(([category, amount]) => ({
       category,
@@ -133,15 +120,12 @@ const Reports = () => {
     }))
     .sort((a, b) => b.amount - a.amount);
   
-  // Function to export data as CSV
   const exportCSV = () => {
-    // Convert transactions to CSV format
     const headers = "Date,Type,Category,Amount,Description\n";
     const csvContent = filteredTransactions.reduce((content, t) => {
       return content + `${t.date},${t.type},${t.category},${t.amount},"${t.description.replace(/"/g, '""')}"\n`;
     }, headers);
     
-    // Create download link
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -153,14 +137,11 @@ const Reports = () => {
     document.body.removeChild(link);
   };
   
-  // Format X-axis labels based on time range
   const formatXAxis = (dateStr: any, index: number): string => {
     if (timeRange === "month") {
-      // For month view, show day of month
       return new Date(dateStr).getDate().toString();
     } else if (timeRange === "year" || timeRange === "all") {
-      // For year and all time view, show month abbreviation
-      const date = new Date(dateStr + "-01"); // Add day for month keys
+      const date = new Date(dateStr + "-01");
       return date.toLocaleDateString('en-US', { month: 'short' });
     }
     return dateStr.toString();
@@ -239,12 +220,13 @@ const Reports = () => {
         </CardHeader>
         <CardContent>
           <div className="h-80">
-            <Tabs defaultValue="line" value={chartType} onValueChange={(value) => setChartType(value as "line" | "bar")}>
+            <Tabs value={chartType} onValueChange={(value) => setChartType(value as "line" | "bar")}>
               <TabsList className="mb-4">
                 <TabsTrigger value="line">Line Chart</TabsTrigger>
                 <TabsTrigger value="bar">Bar Chart</TabsTrigger>
               </TabsList>
-              <TabsContent value="line">
+              
+              <TabsContent value="line" className="h-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={timeSeriesData}>
                     <CartesianGrid strokeDasharray="3 3" />
@@ -283,7 +265,8 @@ const Reports = () => {
                   </LineChart>
                 </ResponsiveContainer>
               </TabsContent>
-              <TabsContent value="bar">
+              
+              <TabsContent value="bar" className="h-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={timeSeriesData}>
                     <CartesianGrid strokeDasharray="3 3" />
