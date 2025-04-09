@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useTransactions, Transaction } from "@/contexts/transaction-context";
 import { useAuth } from "@/contexts/auth-context";
@@ -154,16 +153,16 @@ const Reports = () => {
   };
   
   // Format X-axis labels based on time range
-  const formatXAxis = (dateStr: string) => {
+  const formatXAxis = (dateStr: any, index: number): string => {
     if (timeRange === "month") {
       // For month view, show day of month
-      return new Date(dateStr).getDate();
+      return new Date(dateStr).getDate().toString();
     } else if (timeRange === "year" || timeRange === "all") {
       // For year and all time view, show month abbreviation
       const date = new Date(dateStr + "-01"); // Add day for month keys
       return date.toLocaleDateString('en-US', { month: 'short' });
     }
-    return dateStr;
+    return dateStr.toString();
   };
   
   return (
