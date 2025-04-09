@@ -11,7 +11,7 @@ const Sidebar = () => {
   const { user, logout } = useAuth();
   
   const navigation = [
-    { name: "Dashboard", href: "/", icon: LayoutDashboard },
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Transactions", href: "/transactions", icon: Receipt },
     { name: "Reports", href: "/reports", icon: BarChart3 },
     { name: "Settings", href: "/settings", icon: Settings },
@@ -19,6 +19,11 @@ const Sidebar = () => {
   
   const isActive = (path: string) => {
     return location.pathname === path;
+  };
+  
+  const handleLogout = () => {
+    logout();
+    window.location.href = "/"; // Navigate to landing page after logout
   };
   
   return (
@@ -64,7 +69,7 @@ const Sidebar = () => {
         
         <Button 
           variant="outline" 
-          onClick={logout} 
+          onClick={handleLogout} 
           className="w-full justify-start text-muted-foreground hover:text-foreground"
         >
           <LogOut className="mr-2 h-4 w-4" />

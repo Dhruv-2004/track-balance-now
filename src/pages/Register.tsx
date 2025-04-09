@@ -39,7 +39,7 @@ const Register = () => {
         title: "Registration successful",
         description: "Your account has been created.",
       });
-      navigate("/");
+      navigate("/dashboard"); // Navigate to dashboard instead of root
     } catch (error) {
       console.error("Registration error:", error);
       toast({
@@ -54,6 +54,12 @@ const Register = () => {
   
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
+      <div className="absolute top-4 left-4">
+        <Button variant="ghost" asChild>
+          <Link to="/">← Back to Home</Link>
+        </Button>
+      </div>
+
       <div className="absolute top-4 right-4">
         <ModeToggle />
       </div>
